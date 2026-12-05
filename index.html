@@ -1,0 +1,1272 @@
+<%@ Page Title="تسجيل الدخول" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="Graduates_Administration.Default" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <style type="text/css">
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%) !important;
+            min-height: 100vh;
+        }
+       
+        .auth-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 180px);
+            padding: 20px 10px;
+            direction: rtl;
+        }
+
+        .auth-card-single {
+            width: 100%;
+            max-width: 440px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 22px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+            padding: 40px 32px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .auth-card-single::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+        }
+
+        .auth-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .auth-subtitle {
+            font-size: 13.5px;
+            color: #64748b;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .auth-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 14px;
+            background-color: #f8fafc;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        .auth-input:focus {
+            background-color: #ffffff;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+        }
+
+        .val-error {
+            color: #e11d48;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #ffffff;
+            margin-top: 10px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
+            transition: all 0.25s ease;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.45);
+        }
+
+        .auth-footer {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            font-size: 13.5px;
+            color: #475569;
+        }
+
+        .btn-link-action {
+            background: none;
+            border: none;
+            color: #4361ee;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: underline;
+            padding: 0;
+            margin-right: 5px;
+        }
+
+        .btn-link-action:hover {
+            color: #1e1b4b;
+        }
+
+        .status-msg {
+            display: block;
+            margin-top: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+        }
+    </style>
+</asp:Content>
+
+<asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="auth-wrapper">
+        <div class="auth-card-single">
+            <div class="auth-title">تسجيل الدخول</div>
+            <div class="auth-subtitle">أهلاً بك مجدداً، يرجى إدخال بياناتك للمتابعة</div>
+
+            <div class="form-group">
+                <label class="form-label">اسم المستخدم:</label>
+                <asp:TextBox ID="txtLoginUser" runat="server" CssClass="auth-input" placeholder="أدخل اسم المستخدم"></asp:TextBox>
+                <asp:RequiredFieldValidator ID="rfvLoginUser" runat="server" ControlToValidate="txtLoginUser"
+                    ErrorMessage="اسم المستخدم مطلوب." CssClass="val-error" Display="Dynamic" ValidationGroup="LoginGroup">* حقل مطلوب</asp:RequiredFieldValidator>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">كلمة المرور:</label>
+                <asp:TextBox ID="txtLoginPass" runat="server" CssClass="auth-input" TextMode="Password" placeholder="••••••••"></asp:TextBox>
+                <asp:RequiredFieldValidator ID="rfvLoginPass" runat="server" ControlToValidate="txtLoginPass"
+                    ErrorMessage="كلمة المرور مطلوبة." CssClass="val-error" Display="Dynamic" ValidationGroup="LoginGroup">* حقل مطلوب</asp:RequiredFieldValidator>
+            </div>
+
+            <asp:Button ID="btnLogin" runat="server" Text="دخول إلى الحساب" CssClass="btn-login" OnClick="btnLogin_Click" ValidationGroup="LoginGroup" />
+            <asp:Label ID="lblLoginMsg" runat="server" CssClass="status-msg"></asp:Label>
+
+            <div class="auth-footer">
+                ليس لديك حساب في المنصة؟
+                <!-- زر سيرفر صريح ينقلك مباشرة دون أي خطأ في الرابط -->
+                <asp:LinkButton ID="btnGoToRegister" runat="server" CssClass="btn-link-action" OnClick="btnGoToRegister_Click" CausesValidation="false">إنشاء حساب جديد</asp:LinkButton>
+            </div>
+        </div>
+    </div>
+</asp:Content>
+//------------------------------------------------------------------------------
+// <auto-generated>
+//     This code was generated by a tool.
+//
+//     Changes to this file may cause incorrect behavior and will be lost if
+//     the code is regenerated. 
+// </auto-generated>
+//------------------------------------------------------------------------------
+
+namespace Graduates_Administration {
+    
+    
+    public partial class Default {
+        
+        /// <summary>
+        /// txtLoginUser control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtLoginUser;
+        
+        /// <summary>
+        /// rfvLoginUser control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvLoginUser;
+        
+        /// <summary>
+        /// txtLoginPass control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtLoginPass;
+        
+        /// <summary>
+        /// rfvLoginPass control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvLoginPass;
+        
+        /// <summary>
+        /// btnLogin control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnLogin;
+        
+        /// <summary>
+        /// lblLoginMsg control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblLoginMsg;
+        
+        /// <summary>
+        /// btnGoToRegister control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnGoToRegister;
+    }
+}
+<%@ Page Title="إدارة الخريجين" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Graduates.aspx.cs" Inherits="Graduates_Administration.Graduates" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <style type="text/css">
+        /* خلفية الصفحة الشاملة بتدرج عصري غني */
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%) !important;
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        .dashboard-container {
+            max-width: 1100px;
+            margin: 15px auto;
+            direction: rtl;
+        }
+
+        /* كروت بتأثير الزجاج المصقول ولمعان خفيف */
+        .premium-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.4);
+            padding: 35px;
+            margin-bottom: 35px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* شريط علوي ملون جذاب أعلى كل كارت */
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899);
+        }
+
+        /* العناوين والأيقونات */
+        .card-header-box {
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e293b 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .card-subtitle {
+            font-size: 13.5px;
+            color: #64748b;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        /* توزيع الحقول في شبكة مرنة */
+        .modern-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px 25px;
+        }
+
+        .full-span {
+            grid-column: 1 / -1;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            display: flex;
+            align-items: center;
+        }
+
+        .required-star {
+            color: #e11d48;
+            margin-right: 4px;
+            font-weight: bold;
+        }
+
+        /* حقول الإدخال */
+        .modern-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 16px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 14px;
+            color: #0f172a;
+            background-color: #f8fafc;
+            transition: all 0.25s ease-in-out;
+            outline: none;
+        }
+
+        .modern-input:focus {
+            background-color: #ffffff;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18);
+            transform: translateY(-1px);
+        }
+
+        .modern-input::placeholder {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        /* تنبيهات التحقق من الصحة */
+        .val-error {
+            color: #e11d48;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 3px;
+        }
+
+        .val-summary {
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+            border: 1px solid #fecdd3;
+            color: #be123c;
+            padding: 15px 20px;
+            border-radius: 14px;
+            font-size: 13.5px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(225, 29, 72, 0.08);
+        }
+
+        .val-summary ul {
+            margin: 6px 0 0 0;
+            padding-right: 20px;
+        }
+
+        /* زر الحفظ بتدرج حيوي ثلاثي الأبعاد */
+        .btn-modern-submit {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%);
+            color: #ffffff;
+            padding: 13px 40px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px -4px rgba(124, 58, 237, 0.5);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.3px;
+        }
+
+        .btn-modern-submit:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 12px 26px -4px rgba(124, 58, 237, 0.65);
+            filter: brightness(1.08);
+        }
+
+        .btn-modern-submit:active {
+            transform: translateY(0) scale(0.99);
+        }
+
+        /* الجدول العصري */
+        .table-responsive-wrapper {
+            overflow-x: auto;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            margin-top: 15px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .modern-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        .modern-table th {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            color: #f8fafc;
+            font-weight: 700;
+            font-size: 13.5px;
+            padding: 15px 12px;
+            border: none;
+        }
+
+        .modern-table td {
+            padding: 14px 12px;
+            color: #334155;
+            font-size: 13.5px;
+            border-bottom: 1px solid #f1f5f9;
+            background-color: #ffffff;
+            transition: background 0.15s ease;
+        }
+
+        .modern-table tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        .modern-table tr:hover td {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 500;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+        }
+    </style>
+</asp:Content>
+
+<asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="dashboard-container">
+        
+        <!-- كارت إدخال بيانات خريج -->
+        <div class="premium-card">
+            <div class="card-header-box">
+                <div>
+                    <div class="card-title">تسجيل بيانات خريج جديد</div>
+                    <div class="card-subtitle">أدخل بيانات الخريج بدقة لإضافته إلى قاعدة البيانات المعتمدة</div>
+                </div>
+            </div>
+
+            <asp:ValidationSummary ID="vsErrors" runat="server" CssClass="val-summary" HeaderText="يرجى مراجعة وتصحيح الحقول التالية:" ValidationGroup="GraduateGroup" />
+
+            <div class="modern-grid">
+                <div class="input-group">
+                    <label class="input-label">اسم الخريج بالكامل <span class="required-star">*</span></label>
+                    <asp:TextBox ID="txtFullName" runat="server" CssClass="modern-input" placeholder="مثال: مصطفى عادل محمد"></asp:TextBox>
+                    <asp:RequiredFieldValidator ID="rfvName" runat="server" ControlToValidate="txtFullName"
+                        ErrorMessage="اسم الخريج مطلوب." CssClass="val-error" Display="Dynamic" ValidationGroup="GraduateGroup">* حقل مطلوب</asp:RequiredFieldValidator>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">سنة التخرج <span class="required-star">*</span></label>
+                    <asp:TextBox ID="txtGradYear" runat="server" CssClass="modern-input" placeholder="مثال: 2026"></asp:TextBox>
+                    <asp:RequiredFieldValidator ID="rfvYear" runat="server" ControlToValidate="txtGradYear"
+                        ErrorMessage="سنة التخرج مطلوبة." CssClass="val-error" Display="Dynamic" ValidationGroup="GraduateGroup">* حقل مطلوب</asp:RequiredFieldValidator>
+                    <asp:RangeValidator ID="rvYear" runat="server" ControlToValidate="txtGradYear"
+                        Type="Integer" MinimumValue="1990" MaximumValue="2035"
+                        ErrorMessage="سنة التخرج يجب أن تقع بين 1990 و 2035." CssClass="val-error" Display="Dynamic" ValidationGroup="GraduateGroup">* سنة غير صحيحة</asp:RangeValidator>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">رقم الهاتف <span class="required-star">*</span></label>
+                    <asp:TextBox ID="txtPhone" runat="server" CssClass="modern-input" 
+                        placeholder="مثال: 01012345678" MaxLength="11"></asp:TextBox>
+                    <asp:RequiredFieldValidator ID="rfvPhone" runat="server" ControlToValidate="txtPhone"
+                        ErrorMessage="رقم الهاتف مطلوب." CssClass="val-error" Display="Dynamic" ValidationGroup="GraduateGroup">* حقل مطلوب</asp:RequiredFieldValidator>
+                    <asp:RegularExpressionValidator ID="revPhone" runat="server" ControlToValidate="txtPhone"
+                        ValidationExpression="^01[0125][0-9]{8}$"
+                        ErrorMessage="رقم الهاتف يجب أن يتكون من 11 رقماً ويبدأ بـ 01." CssClass="val-error" Display="Dynamic" ValidationGroup="GraduateGroup">* رقم الهاتف غير مطابق</asp:RegularExpressionValidator>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">التخصص الأكاديمي <span class="required-star">*</span></label>
+                    <asp:TextBox ID="txtSpecialization" runat="server" CssClass="modern-input" placeholder="مثال: نظم معلومات الأعمال (BIS)"></asp:TextBox>
+                    <asp:RequiredFieldValidator ID="rfvSpec" runat="server" ControlToValidate="txtSpecialization"
+                        ErrorMessage="التخصص الأكاديمي مطلوب." CssClass="val-error" Display="Dynamic" ValidationGroup="GraduateGroup">* حقل مطلوب</asp:RequiredFieldValidator>
+                </div>
+
+                <div class="input-group full-span">
+                    <label class="input-label">البريد الإلكتروني الرسمي <span class="required-star">*</span></label>
+                    <asp:TextBox ID="txtEmail" runat="server" CssClass="modern-input" placeholder="graduate@university.edu.eg"></asp:TextBox>
+                    <asp:RequiredFieldValidator ID="rfvEmail" runat="server" ControlToValidate="txtEmail"
+                        ErrorMessage="البريد الإلكتروني مطلوب." CssClass="val-error" Display="Dynamic" ValidationGroup="GraduateGroup">* حقل مطلوب</asp:RequiredFieldValidator>
+                    <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail"
+                        ValidationExpression="^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$"
+                        ErrorMessage="صيغة البريد الإلكتروني المدخلة غير صحيحة." CssClass="val-error" Display="Dynamic" ValidationGroup="GraduateGroup">* صيغة البريد غير مقبولة</asp:RegularExpressionValidator>
+                </div>
+            </div>
+
+            <div style="margin-top: 25px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px;">
+                <asp:Button ID="btnSave" runat="server" Text="حفظ بيانات الخريج" CssClass="btn-modern-submit" OnClick="btnSave_Click" ValidationGroup="GraduateGroup" />
+                <asp:Label ID="lblStatus" runat="server" CssClass="status-badge"></asp:Label>
+            </div>
+        </div>
+
+        <!-- كارت جدول الخريجين -->
+        <div class="premium-card">
+            <div class="card-header-box">
+                <div>
+                    <div class="card-title">سجل الخريجين المسجلين</div>
+                    <div class="card-subtitle">قائمة بجميع الخريجين المعتمدين في النظام وتفاصيل التواصل معهم</div>
+                </div>
+            </div>
+
+            <div class="table-responsive-wrapper">
+                <asp:GridView ID="gvGraduates" runat="server" AutoGenerateColumns="False" CssClass="modern-table" GridLines="None">
+                    <Columns>
+                        <asp:BoundField DataField="graduate_id" HeaderText="الكود" />
+                        <asp:BoundField DataField="full_name" HeaderText="اسم الخريج" />
+                        <asp:BoundField DataField="phone" HeaderText="رقم الهاتف" />
+                        <asp:BoundField DataField="email" HeaderText="البريد الإلكتروني" />
+                        <asp:BoundField DataField="graduation_year" HeaderText="الدفعة" />
+                        <asp:BoundField DataField="specialization" HeaderText="الشعبة / التخصص" />
+                    </Columns>
+                </asp:GridView>
+            </div>
+        </div>
+
+    </div>
+</asp:Content>
+using System;
+using System.Data;
+using System.Data.SqlClient;
+using System.Configuration;
+using System.Web.UI;
+
+namespace Graduates_Administration
+{
+    public partial class Graduates : System.Web.UI.Page
+    {
+        // قراءة نص الاتصال بشكل آمن لتفادي أخطاء NullReference
+        private string connString
+        {
+            get
+            {
+                var conn = ConfigurationManager.ConnectionStrings["GraduateDBConn"];
+                if (conn == null)
+                {
+                    throw new Exception("لم يتم العثور على نص الاتصال GraduateDBConn في ملف Web.config.");
+                }
+                return conn.ConnectionString;
+            }
+        }
+
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!IsPostBack)
+            {
+                LoadGraduates();
+            }
+        }
+
+        // دالة جلب بيانات الخريجين
+        private void LoadGraduates()
+        {
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connString))
+                {
+                    string query = "SELECT graduate_id, full_name, phone, email, graduation_year, specialization FROM GRADUATE ORDER BY graduate_id DESC";
+                    using (SqlCommand cmd = new SqlCommand(query, conn))
+                    {
+                        using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                        {
+                            DataTable dt = new DataTable();
+                            da.Fill(dt);
+                            gvGraduates.DataSource = dt;
+                            gvGraduates.DataBind();
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                lblStatus.ForeColor = System.Drawing.Color.Red;
+                lblStatus.Text = "خطأ أثناء تحميل البيانات: " + ex.Message;
+            }
+        }
+
+        // حدث الضغط على زر الحفظ
+        protected void btnSave_Click(object sender, EventArgs e)
+        {
+            if (!Page.IsValid)
+            {
+                return;
+            }
+
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connString))
+                {
+                    string insertQuery = @"INSERT INTO GRADUATE (full_name, phone, email, graduation_year, specialization) 
+                                           VALUES (@name, @phone, @email, @year, @spec)";
+
+                    using (SqlCommand cmd = new SqlCommand(insertQuery, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@name", txtFullName.Text.Trim());
+                        cmd.Parameters.AddWithValue("@phone", txtPhone.Text.Trim());
+                        cmd.Parameters.AddWithValue("@email", txtEmail.Text.Trim());
+
+                        int gradYear;
+                        if (int.TryParse(txtGradYear.Text.Trim(), out gradYear))
+                        {
+                            cmd.Parameters.AddWithValue("@year", gradYear);
+                        }
+                        else
+                        {
+                            cmd.Parameters.AddWithValue("@year", DBNull.Value);
+                        }
+
+                        cmd.Parameters.AddWithValue("@spec", txtSpecialization.Text.Trim());
+
+                        conn.Open();
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+
+                lblStatus.ForeColor = System.Drawing.Color.Green;
+                lblStatus.Text = "تم تسجيل بيانات الخريج بنجاح!";
+
+                ClearFields();
+                LoadGraduates();
+            }
+            catch (Exception ex)
+            {
+                lblStatus.ForeColor = System.Drawing.Color.Red;
+                lblStatus.Text = "حدث خطأ أثناء الحفظ: " + ex.Message;
+            }
+        }
+
+        private void ClearFields()
+        {
+            txtFullName.Text = string.Empty;
+            txtPhone.Text = string.Empty;
+            txtEmail.Text = string.Empty;
+            txtGradYear.Text = string.Empty;
+            txtSpecialization.Text = string.Empty;
+        }
+    }
+}
+<%@ Page Title="إدارة الشركات" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="companies.aspx.cs" Inherits="Graduates_Administration.WebForm1" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <style type="text/css">
+        /* خلفية الصفحة الشاملة بتدرج عصري غني */
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%) !important;
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        .dashboard-container {
+            max-width: 1100px;
+            margin: 15px auto;
+            direction: rtl;
+        }
+
+        /* كروت بتأثير الزجاج المصقول ولمعان خفيف */
+        .premium-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.4);
+            padding: 35px;
+            margin-bottom: 35px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* شريط علوي ملون جذاب أعلى كل كارت */
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899);
+        }
+
+        /* العناوين والأيقونات */
+        .card-header-box {
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e293b 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .card-subtitle {
+            font-size: 13.5px;
+            color: #64748b;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        /* الجدول العصري */
+        .table-responsive-wrapper {
+            overflow-x: auto;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            margin-top: 15px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .modern-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        .modern-table th {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            color: #f8fafc;
+            font-weight: 700;
+            font-size: 13.5px;
+            padding: 15px 12px;
+            border: none;
+        }
+
+        .modern-table td {
+            padding: 14px 12px;
+            color: #334155;
+            font-size: 13.5px;
+            border-bottom: 1px solid #f1f5f9;
+            background-color: #ffffff;
+            transition: background 0.15s ease;
+        }
+
+        .modern-table tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        .modern-table tr:hover td {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 500;
+        }
+
+        /* تنسيق الأزرار وروابط التعديل والحذف داخل الجداول */
+        .modern-table a, .modern-table input[type="submit"], .modern-table input[type="button"] {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            background: #f1f5f9;
+            border: none;
+            cursor: pointer;
+            margin: 2px;
+        }
+
+        .modern-table a:hover, .modern-table input[type="submit"]:hover {
+            background: #4f46e5;
+            color: #ffffff;
+        }
+
+        /* تخصيص نموذج الإضافة (DetailsView) */
+        .details-view-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .details-view-table td {
+            padding: 12px 10px;
+            font-size: 13.5px;
+            color: #334155;
+        }
+
+        .details-view-table tr td:first-child {
+            font-weight: 700;
+            width: 25%;
+            color: #1e293b;
+        }
+
+        /* حقول الإدخال داخل DetailsView */
+        .details-view-table input[type="text"], 
+        .details-view-table textarea, 
+        .details-view-table select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 16px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 14px;
+            color: #0f172a;
+            background-color: #f8fafc;
+            transition: all 0.25s ease-in-out;
+            outline: none;
+        }
+
+        .details-view-table input[type="text"]:focus, 
+        .details-view-table textarea:focus {
+            background-color: #ffffff;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18);
+        }
+
+        /* زر الإضافة داخل DetailsView */
+        .details-view-table input[type="submit"] {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%);
+            color: #ffffff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px -4px rgba(124, 58, 237, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .details-view-table input[type="submit"]:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+            box-shadow: 0 12px 26px -4px rgba(124, 58, 237, 0.65);
+        }
+    </style>
+</asp:Content>
+
+<asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="dashboard-container">
+        
+        <!-- كارت جدول إدارة الشركات -->
+        <div class="premium-card">
+            <div class="card-header-box">
+                <div>
+                    <div class="card-title">إدارة الشركات</div>
+                    <div class="card-subtitle">استعراض وتحديث بيانات الشركات المسجلة في النظام وتفاصيل التواصل معها</div>
+                </div>
+            </div>
+
+            <div class="table-responsive-wrapper">
+                <asp:GridView ID="gvCompanies" runat="server"
+                    AutoGenerateColumns="False" DataKeyNames="company_id"
+                    DataSourceID="dscompany" AllowPaging="True"
+                    AutoGenerateEditButton="True" AutoGenerateDeleteButton="True"
+                    CssClass="modern-table" GridLines="None">
+                    <Columns>
+                        <asp:BoundField DataField="company_id" HeaderText="رقم الشركه" 
+                            InsertVisible="False" ReadOnly="True" SortExpression="company_id" />
+                        <asp:BoundField DataField="company_name" HeaderText="اسم الشركه" 
+                            SortExpression="company_name" />
+                        <asp:BoundField DataField="industry" HeaderText="المجال" 
+                            SortExpression="industry" />
+                        <asp:BoundField DataField="address" HeaderText="العنوان" 
+                            SortExpression="address" />
+                        <asp:BoundField DataField="contact_email" HeaderText="البريد الالكتروني" 
+                            SortExpression="contact_email" />
+                    </Columns>
+                </asp:GridView>
+            </div>
+        </div>
+
+        <!-- كارت إضافة شركة جديدة -->
+        <div class="premium-card">
+            <div class="card-header-box">
+                <div>
+                    <div class="card-title">إضافة شركة جديدة</div>
+                    <div class="card-subtitle">قم بملء البيانات أدناه لإدراج شركة جديدة ضمن قاعدة البيانات</div>
+                </div>
+            </div>
+
+            <asp:DetailsView ID="dvCompany" runat="server"
+                AutoGenerateRows="False" DefaultMode="Insert"
+                DataKeyNames="company_id" DataSourceID="dscompany"
+                AutoGenerateInsertButton="True" Width="100%" CssClass="details-view-table" GridLines="None">
+                <Fields>
+                    <asp:BoundField DataField="company_name" HeaderText="اسم الشركه" 
+                        SortExpression="company_name" />
+                    <asp:BoundField DataField="industry" HeaderText="المجال" 
+                        SortExpression="industry" />
+                    <asp:BoundField DataField="address" HeaderText="العنوان" 
+                        SortExpression="address" />
+                    <asp:BoundField DataField="contact_email" HeaderText="البريد الالكتروني" 
+                        SortExpression="contact_email" />
+                </Fields>
+            </asp:DetailsView>
+
+            <asp:SqlDataSource ID="dscompany" runat="server" 
+                ConnectionString="<%$ ConnectionStrings:GraduateDBConn %>" 
+                DeleteCommand="DELETE FROM [COMPANY] WHERE [company_id] = @company_id" 
+                InsertCommand="INSERT INTO [COMPANY] ([company_name], [industry], [address], [contact_email]) VALUES (@company_name, @industry, @address, @contact_email)" 
+                SelectCommand="SELECT * FROM [COMPANY]" 
+                UpdateCommand="UPDATE [COMPANY] SET [company_name] = @company_name, [industry] = @industry, [address] = @address, [contact_email] = @contact_email WHERE [company_id] = @company_id">
+                <DeleteParameters>
+                    <asp:Parameter Name="company_id" Type="Int32" />
+                </DeleteParameters>
+                <InsertParameters>
+                    <asp:Parameter Name="company_name" Type="String" />
+                    <asp:Parameter Name="industry" Type="String" />
+                    <asp:Parameter Name="address" Type="String" />
+                    <asp:Parameter Name="contact_email" Type="String" />
+                </InsertParameters>
+                <UpdateParameters>
+                    <asp:Parameter Name="company_name" Type="String" />
+                    <asp:Parameter Name="industry" Type="String" />
+                    <asp:Parameter Name="address" Type="String" />
+                    <asp:Parameter Name="contact_email" Type="String" />
+                    <asp:Parameter Name="company_id" Type="Int32" />
+                </UpdateParameters>
+            </asp:SqlDataSource>
+        </div>
+
+    </div>
+</asp:Content>
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+namespace Graduates_Administration
+{
+    public partial class WebForm1 : System.Web.UI.Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+
+        }
+    }
+}
+<%@ Page Title="إدارة فرص العمل" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="jobs.aspx.cs" Inherits="Graduates_Administration.jobs" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <style type="text/css">
+        /* خلفية الصفحة الشاملة بتدرج عصري غني */
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%) !important;
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        .dashboard-container {
+            max-width: 1100px;
+            margin: 15px auto;
+            direction: rtl;
+        }
+
+        /* كروت بتأثير الزجاج المصقول ولمعان خفيف */
+        .premium-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.4);
+            padding: 35px;
+            margin-bottom: 35px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* شريط علوي ملون جذاب أعلى كل كارت */
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899);
+        }
+
+        /* العناوين والأيقونات */
+        .card-header-box {
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e293b 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .card-subtitle {
+            font-size: 13.5px;
+            color: #64748b;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        /* الجدول العصري */
+        .table-responsive-wrapper {
+            overflow-x: auto;
+            border-radius: 14px;s
+            border: 1px solid #e2e8f0;
+            margin-top: 15px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .modern-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        .modern-table th {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            color: #f8fafc;
+            font-weight: 700;
+            font-size: 13.5px;
+            padding: 15px 12px;
+            border: none;
+        }
+
+        .modern-table td {
+            padding: 14px 12px;
+            color: #334155;
+            font-size: 13.5px;
+            border-bottom: 1px solid #f1f5f9;
+            background-color: #ffffff;
+            transition: background 0.15s ease;
+        }
+
+        .modern-table tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        .modern-table tr:hover td {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 500;
+        }
+
+        /* تنسيق الأزرار وروابط التعديل والحذف داخل الجداول */
+        .modern-table a, .modern-table input[type="submit"], .modern-table input[type="button"] {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            background: #f1f5f9;
+            border: none;
+            cursor: pointer;
+            margin: 2px;
+        }
+
+        .modern-table a:hover, .modern-table input[type="submit"]:hover {
+            background: #4f46e5;
+            color: #ffffff;
+        }
+
+        /* تخصيص نموذج الإضافة (DetailsView) ليكون احترافياً */
+        .details-view-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .details-view-table td {
+            padding: 12px 10px;
+            font-size: 13.5px;
+            color: #334155;
+        }
+
+        .details-view-table tr td:first-child {
+            font-weight: 700;
+            width: 25%;
+            color: #1e293b;
+        }
+
+        /* حقول الإدخال داخل DetailsView */
+        .details-view-table input[type="text"], 
+        .details-view-table textarea, 
+        .details-view-table select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 16px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 14px;
+            color: #0f172a;
+            background-color: #f8fafc;
+            transition: all 0.25s ease-in-out;
+            outline: none;
+        }
+
+        .details-view-table input[type="text"]:focus, 
+        .details-view-table textarea:focus {
+            background-color: #ffffff;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18);
+        }
+
+        /* زر الإضافة داخل DetailsView */
+        .details-view-table input[type="submit"] {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%);
+            color: #ffffff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px -4px rgba(124, 58, 237, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .details-view-table input[type="submit"]:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+            box-shadow: 0 12px 26px -4px rgba(124, 58, 237, 0.65);
+        }
+    </style>
+</asp:Content>
+
+<asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="dashboard-container">
+        
+        <!-- كارت جدول إدارة فرص العمل -->
+        <div class="premium-card">
+            <div class="card-header-box">
+                <div>
+                    <div class="card-title">إدارة فرص العمل</div>
+                    <div class="card-subtitle">استعراض وتعديل أو حذف فرص العمل المتاحة في النظام</div>
+                </div>
+            </div>
+
+            <div class="table-responsive-wrapper">
+                <asp:GridView ID="gvJobs" runat="server" 
+                    AutoGenerateColumns="False" DataKeyNames="job_id" 
+                    DataSourceID="dsJob" AllowPaging="True" 
+                    AutoGenerateEditButton="True" AutoGenerateDeleteButton="True"
+                    CssClass="modern-table" GridLines="None">
+                    <Columns>
+                        <asp:BoundField DataField="job_id" HeaderText="رقم الوظيفة" InsertVisible="False" ReadOnly="True" SortExpression="job_id" />
+                        <asp:BoundField DataField="company_id" HeaderText="رقم الشركة" SortExpression="company_id" />
+                        <asp:BoundField DataField="job_title" HeaderText="المسمى الوظيفي" SortExpression="job_title" />
+                        <asp:BoundField DataField="description" HeaderText="وصف الوظيفة" SortExpression="description" />
+                        <asp:BoundField DataField="publish_date" HeaderText="تاريخ النشر" DataFormatString="{0:yyyy-MM-dd}" ApplyFormatInEditMode="True" SortExpression="publish_date" />
+                        <asp:BoundField DataField="deadline" HeaderText="آخر موعد للتقديم" DataFormatString="{0:yyyy-MM-dd}" ApplyFormatInEditMode="True" SortExpression="deadline" />
+                    </Columns>
+                </asp:GridView>
+            </div>
+
+            <asp:SqlDataSource ID="dsJob" runat="server" 
+                ConnectionString="<%$ ConnectionStrings:GraduateDBConn %>" 
+                DeleteCommand="DELETE FROM [JOB] WHERE [job_id] = @job_id" 
+                InsertCommand="INSERT INTO [JOB] ([company_id], [job_title], [description], [publish_date], [deadline]) VALUES (@company_id, @job_title, @description, @publish_date, @deadline)" 
+                SelectCommand="SELECT * FROM [JOB]" 
+                UpdateCommand="UPDATE [JOB] SET [company_id] = @company_id, [job_title] = @job_title, [description] = @description, [publish_date] = @publish_date, [deadline] = @deadline WHERE [job_id] = @job_id">
+                <DeleteParameters>
+                    <asp:Parameter Name="job_id" Type="Int32" />
+                </DeleteParameters>
+                <InsertParameters>
+                    <asp:Parameter Name="company_id" Type="Int32" />
+                    <asp:Parameter Name="job_title" Type="String" />
+                    <asp:Parameter Name="description" Type="String" />
+                    <asp:Parameter Name="publish_date" Type="DateTime" />
+                    <asp:Parameter Name="deadline" Type="DateTime" />
+                </InsertParameters>
+                <UpdateParameters>
+                    <asp:Parameter Name="company_id" Type="Int32" />
+                    <asp:Parameter Name="job_title" Type="String" />
+                    <asp:Parameter Name="description" Type="String" />
+                    <asp:Parameter Name="publish_date" Type="DateTime" />
+                    <asp:Parameter Name="deadline" Type="DateTime" />
+                    <asp:Parameter Name="job_id" Type="Int32" />
+                </UpdateParameters>
+            </asp:SqlDataSource>
+        </div>
+
+        <!-- كارت إضافة فرصة عمل جديدة -->
+        <div class="premium-card">
+            <div class="card-header-box">
+                <div>
+                    <div class="card-title">إضافة فرصة عمل جديدة</div>
+                    <div class="card-subtitle">قم بملء النموذج أدناه لإضافة وظيفة جديدة بنجاح</div>
+                </div>
+            </div>
+
+            <asp:DetailsView ID="dvJob" runat="server" AutoGenerateRows="False" 
+                DataKeyNames="job_id" DataSourceID="dsJob" DefaultMode="Insert" 
+                AutoGenerateInsertButton="True" Width="100%" CssClass="details-view-table" GridLines="None">
+                <Fields>
+                    <asp:BoundField DataField="job_id" HeaderText="رقم الوظيفة" InsertVisible="False" ReadOnly="True" SortExpression="job_id" />
+                    <asp:BoundField DataField="company_id" HeaderText="رقم الشركة" SortExpression="company_id" />
+                    <asp:BoundField DataField="job_title" HeaderText="المسمى الوظيفي" SortExpression="job_title" />
+                    <asp:BoundField DataField="description" HeaderText="وصف الوظيفة" SortExpression="description" />
+                    <asp:BoundField DataField="publish_date" HeaderText="تاريخ النشر (YYYY-MM-DD)" SortExpression="publish_date" />
+                    <asp:BoundField DataField="deadline" HeaderText="آخر موعد (YYYY-MM-DD)" SortExpression="deadline" />
+                </Fields>
+            </asp:DetailsView>
+        </div>
+
+    </div>
+</asp:Content>
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+namespace Graduates_Administration
+{
+    public partial class jobs : System.Web.UI.Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+
+        }
+    }
+}
